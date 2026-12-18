@@ -1,0 +1,105 @@
+{
+  "name": "@zumpo/tracking",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "First-party server-side tracking and CAPI deduplication for Zumpo: Next.js App Router tag component, /zt proxy route, and server-side conversion tracker",
+  "license": "MIT",
+  "homepage": "https://zumpo.io/conversions-api",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zumpo/zumpo-tracking.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zumpo/zumpo-tracking/issues"
+  },
+  "keywords": [
+    "zumpo",
+    "nextjs",
+    "next.js",
+    "app-router",
+    "server-side-tracking",
+    "conversions-api",
+    "capi",
+    "meta-pixel",
+    "google-ads",
+    "first-party-tracking",
+    "deduplication"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./next": "./src/next.ts",
+    "./next/proxy": "./src/proxy.ts",
+    "./next/server": "./src/server.ts"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js",
+        "require": "./dist/cjs/index.js",
+        "default": "./dist/index.js"
+      },
+      "./next": {
+        "types": "./dist/next.d.ts",
+        "import": "./dist/next.js",
+        "require": "./dist/cjs/next.js",
+        "default": "./dist/next.js"
+      },
+      "./next/proxy": {
+        "types": "./dist/proxy.d.ts",
+        "import": "./dist/proxy.js",
+        "require": "./dist/cjs/proxy.js",
+        "default": "./dist/proxy.js"
+      },
+      "./next/server": {
+        "types": "./dist/server.d.ts",
+        "import": "./dist/server.js",
+        "require": "./dist/cjs/server.js",
+        "default": "./dist/server.js"
+      },
+      "./package.json": "./package.json"
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts"
+  },
+  "dependencies": {
+    "@zumpo/sdk": "^0.4.0"
+  },
+  "peerDependencies": {
+    "next": ">=13",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "@types/react": "19.2.18",
+    "react": "19.2.8",
+    "typescript": "5.9.3",
+    "vitest": "2.1.9"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "pnpm run clean && tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node -e \"require('node:fs').writeFileSync('dist/cjs/package.json', JSON.stringify({ type: 'commonjs' }) + '\\n')\"",
+    "prepack": "pnpm run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  }
+}
